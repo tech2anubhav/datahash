@@ -1,0 +1,82 @@
+CREATE TABLE `annual_spend` (
+  `id` int(11) NOT NULL,
+  `annual_spend_min` int(255) DEFAULT NULL,
+  `annual_spend_max` int(255) NOT NULL,
+  `loss_factor` varchar(255) DEFAULT NULL,
+  `datahash_plan` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+ALTER TABLE `annual_spend`
+  ADD PRIMARY KEY (`id`);
+
+
+  ----------------------------------------------------------
+
+  CREATE TABLE `channel_ratio` (
+  `id` int(11) NOT NULL,
+  `channels` varchar(255) NOT NULL,
+  `lose_ratio` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+ALTER TABLE `channel_ratio`
+  ADD PRIMARY KEY (`id`);
+
+  ---------------------------------------------------------
+
+
+CREATE TABLE `country_data` (
+  `id` int(11) NOT NULL,
+  `country_name` varchar(255) NOT NULL,
+  `country_code` varchar(255) DEFAULT NULL,
+  `safari` varchar(255) NOT NULL,
+  `ios` varchar(255) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+  ALTER TABLE `country_data`
+  ADD PRIMARY KEY (`id`);
+
+  --------------------------------------------------------------------------------
+
+  CREATE TABLE `datahash_plan` (
+  `id` int(11) NOT NULL,
+  `datahash_plan` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+ALTER TABLE `datahash_plan`
+  ADD PRIMARY KEY (`id`);
+
+  ----------------------------------------------------------------------
+
+CREATE TABLE `user_details` (
+  `id` int(11) NOT NULL,
+  `email` varchar(255) DEFAULT NULL,
+  `country_id` varchar(255) NOT NULL,
+  `google` varchar(255) DEFAULT NULL,
+  `facebook` varchar(255) DEFAULT NULL,
+  `snapchat` varchar(255) DEFAULT NULL,
+  `tiktok` varchar(255) DEFAULT NULL,
+  `twitter` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+
+ALTER TABLE `user_details`
+  ADD PRIMARY KEY (`id`);
+
+
+  ---------------------------------------------------------------------
+
+
+  CREATE TABLE `weight` (
+  `id` int(11) NOT NULL,
+  `fpd_field` varchar(255) NOT NULL,
+  `recovery_weight` varchar(255) DEFAULT NULL,
+  `weight` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+ALTER TABLE `weight`
+  ADD PRIMARY KEY (`id`);
